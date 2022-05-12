@@ -71,14 +71,14 @@
     </distributionManagement-->
     <distributionManagement>
                 <repository>
-                        <id>micromata</id>
+                        <id>common-releases</id>
                         <name>ulib-release</name>
-                        <url>https://repo.micromata.de/nexus/content/repositories/ulib-release/</url>
+                        <url>${releaseRepositoryUrl}</url>
                 </repository>
                 <snapshotRepository>
                         <id>ulib-snapshot</id>
                         <name>ulib-snapshot</name>
-                        <url>https://repo.micromata.de/nexus/content/repositories/ulib-snapshot/</url>
+                        <url>${snapshotRepositoryUrl}</url>
                         <uniqueVersion>false</uniqueVersion>
                 </snapshotRepository>
         </distributionManagement>
@@ -1636,5 +1636,8 @@
         <violations-maven.plugin.version>1.34</violations-maven.plugin.version>
         <checkstyle.plugin.version>3.1.0</checkstyle.plugin.version>
         <git.commit.id.plugin.version>4.0.0</git.commit.id.plugin.version>
+        <!-- Release repositories they are in properties so we can override them when we want to deploy to other repos than micromata -->
+       <snapshotRepositoryUrl>https://repo.micromata.de/nexus/content/repositories/ulib-snapshot/</snapshotRepositoryUrl>
+       <releaseRepositoryUrl>https://repo.micromata.de/nexus/content/repositories/ulib-release/</releaseRepositoryUrl>
     </properties>
 </project>
